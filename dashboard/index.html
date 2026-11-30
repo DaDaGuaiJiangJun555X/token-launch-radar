@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Token launch radar · model radar-2</p>
+    <h1>Which protocol's token would be worth the most?</h1>
+    <p class="lede">Every protocol below records no token yet. The radar ranks them by an implied value
+    built only from the snapshot's own figures — size, seven-day growth, age without a token, and
+    chain breadth — and gives each one a concrete farm plan. An implied value is this radar's claim,
+    never a prediction that a token will launch.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" aria-label="Filter and sort the board">
+    <label>Search <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+    <label>Sort <select id="sort">
+      <option value="rank">By rank</option>
+      <option value="implied">By implied value</option>
+      <option value="tvl">By TVL</option>
+      <option value="growth">By 7-day growth</option>
+      <option value="age">By age</option>
+    </select></label>
+    <p class="count" id="count"></p>
+  </section>
+  <section aria-label="Ranked board">
+    <h2>The board</h2>
+    <p class="hint">Click a row for its detail view and farm plan. Rows tagged watchlist are the
+    snapshot's watchlist; the rest are pre-token protocols below the watchlist floor, found by size.</p>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th data-sort="rank">Rank</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th data-sort="tvl">TVL</th><th data-sort="growth">7d</th><th data-sort="age">Age</th>
+          <th data-sort="implied">Implied value</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="detail" aria-label="Protocol detail" hidden>
+    <h2>Detail</h2>
+    <div id="detail-body"></div>
+  </section>
+  <section aria-label="Live tokens">
+    <h2>Already trading — the market's own values</h2>
+    <p class="hint">These protocols already have a token, so the radar does not rank them. Their market
+    capitalisation is the market's value, shown here for contrast.</p>
+    <div class="tablewrap">
+      <table id="live">
+        <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>7d</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-label="How the radar works">
+    <h2>How the value is built</h2>
+    <p class="formula">implied = TVL × 0.22 × (1 + growth × 0.6) × maturity × breadth × drawdown</p>
+    <ul class="method">
+      <li><strong>Base.</strong> TVL × 0.22: a token is worth a fraction of the value already locked in the protocol.</li>
+      <li><strong>Growth.</strong> Seven-day TVL change, clamped to −60%…+120%, weighted 0.6: momentum moves the value, but a single week never doubles it.</li>
+      <li><strong>Maturity.</strong> 0.55 + age ÷ 1460 days × 0.45: the longer a protocol has run with no token, the more overdue its launch. Unknown age counts as 365 days.</li>
+      <li><strong>Breadth.</strong> 1 + 0.03 per extra chain (up to four): value spread across chains is worth more than value on one.</li>
+      <li><strong>Drawdown.</strong> × 0.9 when the week fell more than 25%: capital leaving discounts the value.</li>
+    </ul>
+    <p class="source" id="source"></p>
+  </section>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
